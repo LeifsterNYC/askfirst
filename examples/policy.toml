@@ -1,0 +1,24 @@
+# Example policy. Point ASKFIRST_POLICY at a copy of this file.
+
+# The folder the agent is meant to work in. Reads and writes inside it are
+# allowed; anything that reaches outside goes to review.
+workspace = "~/code/myproject"
+
+# Calls with these flags always reach the human, whatever the reviewer says.
+# Flags: writes, deletes, outside_workspace, network, privileged, opaque,
+# unknown, sensitive.
+human_only = ["privileged", "opaque"]
+
+# Seconds to wait for an answer before treating silence as "no".
+ask_timeout_seconds = 300
+
+# Paths the agent may read but never change.
+protected_paths = ["~/code/myproject/deploy"]
+
+# Extra read-only commands. Each lists the options it may be given; any other
+# option sends the call to review. Only add a command here if it cannot write
+# files, run programs or print secrets with the options you list.
+[readonly_commands.tree]
+flags = "adfi"          # short options without a value
+value_flags = "L"       # short options that take a value
+long = ["dirsfirst"]    # long options
